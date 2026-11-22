@@ -928,6 +928,17 @@
 
                         </div>
 
+                        <div class="fee-section-title">🍽️ 4. 員工優惠</div>
+                        <div class="d-flex flex-column gap-1 mb-2">
+                            <label class="fee-checkbox-label">
+                                <div class="d-flex align-items-center gap-2">
+                                    <input type="checkbox" id="fee_staff_cb" onchange="calculateTotalFee()">
+                                    <span class="text-white-50 small">餐廳員工就醫優惠</span>
+                                </div>
+                                <span class="text-white font-monospace">總額 5 折</span>
+                            </label>
+                        </div>
+
                         <div class="fee-invoice-preview p-2 flex-grow-1 d-flex flex-column"
                             style="min-height: 100px; background: rgba(0,0,0,0.2); border-radius: 6px;">
                             <div id="fee-invoice-items"
@@ -1598,6 +1609,14 @@
 
                 total += val;
                 itemsHtml += `<div class='d-flex justify-content-between text-white-50'><span>• 基礎手術處置</span><span>$${val.toLocaleString()}</span></div>`;
+            }
+
+            // 4. 餐廳員工優惠：總金額 50%
+            const staffCb = document.getElementById('fee_staff_cb');
+            if (staffCb && staffCb.checked && total > 0) {
+                const discount = Math.floor(total / 2);
+                itemsHtml += `<div class='d-flex justify-content-between text-warning'><span>• 餐廳員工優惠 (5 折)</span><span>-$${discount.toLocaleString()}</span></div>`;
+                total -= discount;
             }
 
             // 發票底部加總
