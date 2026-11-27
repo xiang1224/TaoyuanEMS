@@ -933,18 +933,26 @@
                             <label class="fee-checkbox-label">
                                 <div class="d-flex align-items-center gap-2">
                                     <input type="checkbox" id="fee_staff_cb"
-                                        onchange="if(this.checked){document.getElementById('fee_mech_cb').checked=false;}calculateTotalFee()">
-                                    <span class="text-white-50 small">餐廳員工就醫優惠</span>
+                                        onchange="if(this.checked){document.getElementById('fee_mech_cb').checked=false;document.getElementById('fee_bar_cb').checked=false;}calculateTotalFee()">
+                                    <span class="text-white-50 small">漢堡店員工就醫優惠</span>
                                 </div>
                                 <span class="text-white font-monospace">總額 5 折</span>
                             </label>
                             <label class="fee-checkbox-label">
                                 <div class="d-flex align-items-center gap-2">
                                     <input type="checkbox" id="fee_mech_cb"
-                                        onchange="if(this.checked){document.getElementById('fee_staff_cb').checked=false;}calculateTotalFee()">
+                                        onchange="if(this.checked){document.getElementById('fee_staff_cb').checked=false;document.getElementById('fee_bar_cb').checked=false;}calculateTotalFee()">
                                     <span class="text-white-50 small">修車廠員工就醫優惠</span>
                                 </div>
                                 <span class="text-white font-monospace">總額 7 折</span>
+                            </label>
+                            <label class="fee-checkbox-label">
+                                <div class="d-flex align-items-center gap-2">
+                                    <input type="checkbox" id="fee_bar_cb"
+                                        onchange="if(this.checked){document.getElementById('fee_staff_cb').checked=false;document.getElementById('fee_mech_cb').checked=false;}calculateTotalFee()">
+                                    <span class="text-white-50 small">餐酒館員工就醫優惠</span>
+                                </div>
+                                <span class="text-white font-monospace">總額 8 折</span>
                             </label>
                         </div>
 
@@ -1620,15 +1628,23 @@
                 itemsHtml += `<div class='d-flex justify-content-between text-white-50'><span>• 基礎手術處置</span><span>$${val.toLocaleString()}</span></div>`;
             }
 
-            // 4. 餐廳員工優惠：總金額 50%
+            // 4. 漢堡店員工優惠：總金額 50%（與其他員工優惠擇一）
             const staffCb = document.getElementById('fee_staff_cb');
             if (staffCb && staffCb.checked && total > 0) {
                 const discount = Math.floor(total / 2);
-                itemsHtml += `<div class='d-flex justify-content-between text-warning'><span>• 餐廳員工優惠 (5 折)</span><span>-$${discount.toLocaleString()}</span></div>`;
+                itemsHtml += `<div class='d-flex justify-content-between text-warning'><span>• 漢堡店員工優惠 (5 折)</span><span>-$${discount.toLocaleString()}</span></div>`;
                 total -= discount;
             }
 
-            // 修車廠員工優惠：總金額 7 折（與餐廳員工優惠擇一）
+            // 餐酒館員工優惠：總金額 8 折（與其他員工優惠擇一）
+            const barCb = document.getElementById('fee_bar_cb');
+            if (barCb && barCb.checked && total > 0) {
+                const discount = Math.floor(total * 0.2);
+                itemsHtml += `<div class='d-flex justify-content-between text-warning'><span>• 餐酒館員工優惠 (8 折)</span><span>-$${discount.toLocaleString()}</span></div>`;
+                total -= discount;
+            }
+
+            // 修車廠員工優惠：總金額 7 折（與其他員工優惠擇一）
             const mechCb = document.getElementById('fee_mech_cb');
             if (mechCb && mechCb.checked && total > 0) {
                 const discount = Math.floor(total * 0.3);
